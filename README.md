@@ -209,16 +209,13 @@ services:
     image: vaultwarden/server:latest
     container_name: vaultwarden
     restart: unless-stopped
-
     environment:
       ADMIN_TOKEN: <HASH generado por argon2id>
       DOMAIN: "https://indesap.local"
       SIGNUPS_ALLOWED: "true"
       IP_HEADER: "X-Real-IP"
-
     volumes:
       - ./vw-data:/data
-
     networks:
       - vaultwarden-net
 
@@ -226,18 +223,14 @@ services:
     image: nginx:1.30.7
     container_name: nginx
     restart: unless-stopped
-
     ports:
       - "80:80"
       - "443:443"
-
     volumes:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
       - /etc/ssl/vaultwarden:/etc/ssl/vaultwarden:ro
-
     depends_on:
       - vaultwarden
-
     networks:
       - vaultwarden-net
 
