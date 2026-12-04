@@ -100,7 +100,7 @@ En el equipo Windows:
 C:\Windows\System32\drivers\etc\hosts
 ```
 
-4. Agregar la siguiente entrada:
+4. En WSL ejecutar `ifconfig` y buscar la IP que expone, aparece como eth0 y una vez con la IP agregar la siguiente entrada en el archivo hosts de Windows:
 
 ```text
 <IP-VM> indesap.local
